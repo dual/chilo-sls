@@ -85,7 +85,8 @@ def main() -> None:
 
     requirements: list[str] = []
     for name in packages:
-        entry = default.get(name)
+        # Newer pipenv writes PEP 503-normalized keys (e.g. dynamodb-json for dynamodb_json).
+        entry = default.get(name) or default.get(re.sub(r"[-_.]+", "-", name).lower())
         if not entry:
             raise RuntimeError(f"Package {name!r} not found in Pipfile.lock")
         requirements.append(build_requirement(name, entry))

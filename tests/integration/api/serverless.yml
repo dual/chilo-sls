@@ -4,6 +4,8 @@ frameworkVersion: "*"
 
 provider:
     name: aws
+    # serverless-offline 13.x only accepts runtimes up to python3.11 here; this value is just a
+    # label it validates. Handlers run on the activated .integration-venv interpreter (3.14 in CI).
     runtime: python3.10
     stage: local
     region: us-east-1
